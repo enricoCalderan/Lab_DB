@@ -29,11 +29,22 @@ courseCode position -> studentIdnr
 -- b) BCNF schema --
 
 R1(_programName_, programAbbreviation)
+Keys: programName
+
 R2(_departmentName_, departmentAbbreviation)
+Keys: departmentName, departmentAbbreviation
+
 R3(_studentIdnr_, studentName, login, programName, branchName)
+Keys: studentIdnr, login
+
 R4(_courseCode_, courseName, credits, departmentName, capacity)
+Keys: courseCode
+
 R5(_studentIdnr_, _courseCode_, grade, position)
+Keys: (studentIdnr, courseCode), (courseCode, position)
+
 R6(_studentIdnr_, _courseCode_, _classification_)
+Keys: (studentIdnr, courseCode, classification)
 
 
 
@@ -42,4 +53,7 @@ R6(_studentIdnr_, _courseCode_, _classification_)
 courseCode ->> classification
 
 R61(_courseCode_, _classification_)
+Keys: (courseCode, classification)
+
 R62(_studentIdnr_, _courseCode_)
+Keys: (courseCode, studentIdnr)

@@ -28,9 +28,9 @@ CREATE VIEW FinishedCourses AS(
 CREATE VIEW Registrations AS(
     SELECT student, course, 'registered' AS status
     FROM Registered
-)   UNION(
-    SELECT student, course, 'waiting' AS status
-    FROM WaitingList
+    UNION(
+        SELECT student, course, 'waiting' AS status
+        FROM WaitingList)
 );
 
 --SELECT * FROM Registrations;
@@ -93,15 +93,15 @@ CREATE VIEW PathToGraduation AS(
         MathCredits AS (
             SELECT student, SUM(credits) AS mathCredits
             FROM PassedCourses
-            JOIN Classified USING (course)
-            WHERE classification = 'math'
+                JOIN Classified USING (course)
+                WHERE classification = 'math'
             GROUP BY student
         ),
         SeminarCourses AS (
             SELECT student, COUNT(*) AS seminarCourses
             FROM PassedCourses
-            JOIN Classified USING (course)
-            WHERE classification = 'seminar'
+                JOIN Classified USING (course)
+                WHERE classification = 'seminar'
             GROUP BY student
         ),
         RecommendedCredits AS (
