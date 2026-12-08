@@ -1,4 +1,3 @@
--- This will be based on tables.sql from task 1, extended and corrected to match your final schema.
 
 CREATE TABLE Departments(
     name TEXT PRIMARY KEY,
@@ -99,10 +98,8 @@ CREATE TABLE WaitingList(
     course CHAR(6) REFERENCES LimitedCourses(code),
     position INT NOT NULL CHECK (position > 0),
     PRIMARY KEY(student, course),
-    UNIQUE (course, position)
+    UNIQUE (course, position) DEFERRABLE
 );
-
-
 
 CREATE TABLE HostedBy(
     department TEXT NOT NULL,
