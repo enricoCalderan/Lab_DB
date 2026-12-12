@@ -12,16 +12,29 @@ public class PortalTest {
          // Write your tests here. Add/remove calls to pause() as desired.
          // Use println instead of prettyPrint to get more compact output (if your raw JSON is already readable)
 
+         System.out.println("Valid unregister");
          System.out.println(c.unregister("2222222222", "CCC333"));
          pause();
 
-         prettyPrint(c.getInfo("2222222222"));
+         System.out.println("Invalid unregister (already unregistered)");
+         System.out.println(c.unregister("2222222222", "CCC333"));
+         pause();
+
+         System.out.println("Invalid unregister (course doesn't exist)");
+         System.out.println(c.unregister("2222222222", "XXX999"));
+         pause();
+
+         System.out.println("Invalid unregister (student doesn't exist)");
+         System.out.println(c.unregister("0000000000", "CCC333"));
+
+
+         /*prettyPrint(c.getInfo("2222222222"));
          pause();
 
          System.out.println(c.register("2222222222", "CCC333"));
          pause();
 
-         prettyPrint(c.getInfo("2222222222"));
+         prettyPrint(c.getInfo("2222222222"));*/
 
 
 
